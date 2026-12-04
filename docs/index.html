@@ -1404,18 +1404,14 @@
 
       <div class="formula" data-i18n-html="eloFormulaHtml">
         <strong style="color: var(--gold)">How the spell works (the friendly version):</strong>
-        everyone starts with the same popularity score (1500). When two singles meet, the
-        score moves like a chess rating: a <em>good date</em> lifts both of them, while a
-        <em>bad date</em> stings — and it stings the less popular one much more (the popular
-        one shrugs off 70% of it). Big surprises move scores the most: if an underdog wins
-        over a superstar, the underdog's score rockets. And there's a matchmaker in the
-        background making sure the popular kids don't hog all the attention — it
-        deliberately mixes things up so everyone gets a chance to meet. The
-        <em>fairness meter</em> shows how evenly the attention is spread: full bar =
-        everyone's getting some love. For the curious, the exact recipe is the classic Elo
-        formula <code>E = 1 / (1 + 10^((eloB − eloA)/400))</code> with an upset bonus
-        <code>K = 32 · (1 + gap/400)^1.4</code> (capped at 128) and a matchmaker that blends
-        merit-based and random pairing (weight&nbsp;0.6).
+        Everyone starts with the same popularity score (1,500), and your score moves
+        depending on how your dates go. <em>Good dates</em> lift both people's scores, while
+        <em>bad dates</em> drop them with lower scoring users feeling a bigger sting than
+        popular ones. Big surprises create the biggest jumps, like an underdog doing well
+        against a superstar. Behind the scenes, a matchmaker blends smart pairing with a bit
+        of randomness so popular profiles don't take all the attention, and the
+        <em>fairness meter</em> shows how evenly matches are spread across everyone (full
+        bar = everyone's getting some love).
       </div>
     </section>
 
@@ -1662,7 +1658,7 @@ python dating_sre_simulation.py    <span class="c" data-i18n="term4"># 🛡️ B
           eloStatEntropy: "Fairness",
           eloStatTicks: "Encounters",
           eloLogTitle: "Live gossip feed",
-          eloFormulaHtml: "<strong style=\"color: var(--gold)\">How the spell works (the friendly version):</strong> everyone starts with the same popularity score (1500). When two singles meet, the score moves like a chess rating: a <em>good date</em> lifts both of them, while a <em>bad date</em> stings — and it stings the less popular one much more (the popular one shrugs off 70% of it). Big surprises move scores the most: if an underdog wins over a superstar, the underdog's score rockets. And there's a matchmaker in the background making sure the popular kids don't hog all the attention — it deliberately mixes things up so everyone gets a chance to meet. The <em>fairness meter</em> shows how evenly the attention is spread: full bar = everyone's getting some love. For the curious, the exact recipe is the classic Elo formula <code>E = 1 / (1 + 10^((eloB − eloA)/400))</code> with an upset bonus <code>K = 32 · (1 + gap/400)^1.4</code> (capped at 128) and a matchmaker that blends merit-based and random pairing (weight&nbsp;0.6).",
+          eloFormulaHtml: "<strong style=\"color: var(--gold)\">How the spell works (the friendly version):</strong> Everyone starts with the same popularity score (1,500), and your score moves depending on how your dates go. <em>Good dates</em> lift both people's scores, while <em>bad dates</em> drop them with lower scoring users feeling a bigger sting than popular ones. Big surprises create the biggest jumps, like an underdog doing well against a superstar. Behind the scenes, a matchmaker blends smart pairing with a bit of randomness so popular profiles don't take all the attention, and the <em>fairness meter</em> shows how evenly matches are spread across everyone (full bar = everyone's getting some love).",
           eloRunning: "The dating scene is buzzing — watch the popular crowd form 🛡️",
           eloPaused: "Paused — everyone's catching their breath…",
           eloResetDone: "Fresh start — 50 singles, all equally (un)popular.",
@@ -1805,7 +1801,7 @@ python dating_sre_simulation.py    <span class="c" data-i18n="term4"># 🛡️ B
           eloStatEntropy: "Justicia",
           eloStatTicks: "Encuentros",
           eloLogTitle: "Chismes en vivo",
-          eloFormulaHtml: "<strong style=\"color: var(--gold)\">Cómo funciona el hechizo (versión amable):</strong> todos empiezan con la misma puntuación de popularidad (1500). Cuando dos solteros se conocen, la puntuación se mueve como en el ajedrez: una <em>cita buena</em> les sube a ambos, mientras que una <em>cita mala</em> duele — y le duele mucho más al menos popular (el popular se quita el 70% del disgusto). Las sorpresas grandes mueven las puntuaciones al máximo: si un tapado conquista a una superestrella, su puntuación se dispara. Y hay un casamentero en el fondo que evita que los populares acaparen toda la atención — mezcla las cosas a propósito para que todos tengan su oportunidad de conocer gente. El <em>medidor de justicia</em> muestra qué tan repartida está la atención: barra llena = todos reciben algo de cariño. Para los curiosos, la receta exacta es la fórmula Elo clásica <code>E = 1 / (1 + 10^((eloB − eloA)/400))</code> con bonus por sorpresa <code>K = 32 · (1 + brecha/400)^1.4</code> (tope de 128) y un casamentero que mezcla emparejamiento por mérito y al azar (peso&nbsp;0.6).",
+          eloFormulaHtml: "<strong style=\"color: var(--gold)\">Cómo funciona el hechizo (versión amable):</strong> Todos empiezan con el mismo puntaje de popularidad (1.500), y tu puntaje sube o baja según como te vaya en tus citas. Las <em>buenas citas</em> suben el puntaje de ambos, mientras que las <em>malas citas</em> lo bajan y se sienten mucho más para quienes tienen menos puntaje que para los más populares. Las grandes sorpresas generan los mayores saltos, como cuando alguien con menos puntaje tiene éxito frente a una superestrella. Detrás de escena, un emparejador combina afinidad con un toque de azar para que los perfiles populares no acaparen toda la atención, y el <em>medidor de equidad</em> muestra qué tan parejo se reparte el interés entre todos (barra llena = todos reciben algo de cariño).",
           eloRunning: "La escena de citas está que arde — mira cómo se forma el clan popular 🛡️",
           eloPaused: "En pausa — todos están recuperando el aliento…",
           eloResetDone: "Empezamos de cero — 50 solteros, todos igual de (im)populares.",
