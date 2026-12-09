@@ -1276,11 +1276,10 @@
 
       <div class="formula" data-i18n-html="formulaHtml">
         <strong style="color: var(--gold)">How the spell works:</strong>
-        each profile becomes a vector in a 3-dimensional latent space
-        (<code>tech</code>, <code>coffee</code>, <code>asunción</code> — the same feature map as the Python spell).
-        The engine computes <code>sim = A·B / (|A|·|B|)</code>, the angle <code>θ = acos(sim)</code>,
-        and the <em>Love Probability</em> as <code>sim^1.3 × 100</code>.
-        Above 80% the vectors are already staring at each other in latent space… 👀
+        Each profile is scored on <code>tech</code>, <code>coffee</code>, and <code>Asunción</code> on a 3D map.
+        The system measures how closely two profiles match (<code>sim</code>), finds the angle between them (<code>θ</code>),
+        and turns that into a <em>Love Probability</em> score (<code>sim^1.3 × 100</code>).
+        Scores above 80% mean a strong match.
       </div>
     </section>
 
@@ -1608,7 +1607,7 @@ python dating_sre_simulation.py    <span class="c" data-i18n="term4"># 🛡️ B
           statSim: "Cosine similarity",
           statTheta: "Angle θ",
           statAmarre: "Love Probability",
-          formulaHtml: "<strong style=\"color: var(--gold)\">How the spell works:</strong> each profile becomes a vector in a 3-dimensional latent space (<code>tech</code>, <code>coffee</code>, <code>asunción</code> — the same feature map as the Python spell). The engine computes <code>sim = A·B / (|A|·|B|)</code>, the angle <code>θ = acos(sim)</code>, and the <em>Love Probability</em> as <code>sim^1.3 × 100</code>. Above 80% the vectors are already staring at each other in latent space… 👀",
+          formulaHtml: "<strong style=\"color: var(--gold)\">How the spell works:</strong> Each profile is scored on <code>tech</code>, <code>coffee</code>, and <code>Asunción</code> on a 3D map. The system measures how closely two profiles match (<code>sim</code>), finds the angle between them (<code>θ</code>), and turns that into a <em>Love Probability</em> score (<code>sim^1.3 × 100</code>). Scores above 80% mean a strong match.",
           qsTitle: "Cast the terminal spells 🧙‍♀️",
           qsIntro: "Set up once, then run any spell from the command line. Full instructions live in the <a href=\"https://github.com/ch1llc0d3/hechizo_matematico_demo#readme\" target=\"_blank\" rel=\"noopener\">README</a>.",
           termVenv: "# macOS/Linux (Windows: .venv\\Scripts\\activate)",
@@ -1751,7 +1750,7 @@ python dating_sre_simulation.py    <span class="c" data-i18n="term4"># 🛡️ B
           statSim: "Similitud coseno",
           statTheta: "Ángulo θ",
           statAmarre: "Probabilidad de Amarre",
-          formulaHtml: "<strong style=\"color: var(--gold)\">Cómo funciona el hechizo:</strong> cada perfil se convierte en un vector en un espacio latente de 3 dimensiones (<code>tech</code>, <code>café</code>, <code>asunción</code> — el mismo mapa de características que el hechizo de Python). El motor calcula <code>sim = A·B / (|A|·|B|)</code>, el ángulo <code>θ = acos(sim)</code>, y la <em>Probabilidad de Amarre</em> como <code>sim^1.3 × 100</code>. Por encima del 80%, los vectores ya se están mirando fijamente en el espacio latente… 👀",
+          formulaHtml: "<strong style=\"color: var(--gold)\">Cómo funciona el hechizo:</strong> Cada perfil se puntúa en <code>tech</code>, <code>café</code> y <code>asunción</code> en un mapa 3D. El sistema mide cuánto se parecen dos perfiles (<code>sim</code>), calcula el ángulo entre ellos (<code>θ</code>) y lo convierte en una <em>Probabilidad de Amarre</em> (<code>sim^1.3 × 100</code>). Una puntuación por encima del 80% significa una gran afinidad.",
           qsTitle: "Lanza los hechizos de terminal 🧙‍♀️",
           qsIntro: "Configura una vez y luego lanza cualquier hechizo desde la línea de comandos. Las instrucciones completas viven en el <a href=\"https://github.com/ch1llc0d3/hechizo_matematico_demo#readme\" target=\"_blank\" rel=\"noopener\">README</a>.",
           termVenv: "# macOS/Linux (Windows: .venv\\Scripts\\activate)",
