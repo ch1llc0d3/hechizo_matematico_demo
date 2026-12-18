@@ -1455,7 +1455,13 @@
       <br>
 
       <div class="formula" data-i18n-html="tinderFormulaHtml">
-        <strong style="color: var(--gold)">How the spell works:</strong> every profile has an Elo score — the app's estimate of how desirable they are. When you like someone, the app computes your win probability <code>E = 1 / (1 + 10^((theirElo − yourElo)/400))</code>: that's the chance they swipe back. Match → both scores rise, but beating someone above your league pays far more (upset bonus <code>K = 32 · (1 + gap/400)^1.4</code>). Rejected → your score drops, and theirs climbs a little, because being wanted (and choosing) is itself a signal. Passing withholds attention, which slowly deflates the passed-on profile. This is the same rating loop as <code>elo_ranking_sim.py</code> — except here <em>you</em> are one of the nodes.
+        <strong style="color: var(--gold)">How the spell works:</strong>
+        Every profile has a live popularity rating inspired by chess rankings that shifts with every swipe.
+        When you like someone, the app estimates the odds they’ll swipe back based on how far apart your ratings are,
+        and matching boosts both scores, with an extra underdog reward if you match with someone way above your league.
+        Getting rejected lowers your score and nudges theirs up a bit because being pursued counts as demand,
+        while passing slowly cools down the other person’s rating. Under the hood, it runs the same rating loop
+        as <code>elo_ranking_sim.py</code> except you’re one of the people inside it.
       </div>
     </section>
 
@@ -1677,7 +1683,7 @@ python dating_sre_simulation.py    <span class="c" data-i18n="term4"># 🛡️ B
           tinderDeckEmpty: "Deck reshuffled — everyone's back on the market 🔁",
           tinderIdle: "Drag the card or press Like / Pass to start swiping.",
           tinderSwipeHint: "← pass · like →",
-          tinderFormulaHtml: "<strong style=\"color: var(--gold)\">How the spell works:</strong> every profile has an Elo score — the app's estimate of how desirable they are. When you like someone, the app computes your win probability <code>E = 1 / (1 + 10^((theirElo − yourElo)/400))</code>: that's the chance they swipe back. Match → both scores rise, but beating someone above your league pays far more (upset bonus <code>K = 32 · (1 + gap/400)^1.4</code>). Rejected → your score drops, and theirs climbs a little, because being wanted (and choosing) is itself a signal. Passing withholds attention, which slowly deflates the passed-on profile. This is the same rating loop as <code>elo_ranking_sim.py</code> — except here <em>you</em> are one of the nodes.",
+          tinderFormulaHtml: "<strong style=\"color: var(--gold)\">How the spell works:</strong> Every profile has a live popularity rating inspired by chess rankings that shifts with every swipe. When you like someone, the app estimates the odds they’ll swipe back based on how far apart your ratings are, and matching boosts both scores, with an extra underdog reward if you match with someone way above your league. Getting rejected lowers your score and nudges theirs up a bit because being pursued counts as demand, while passing slowly cools down the other person’s rating. Under the hood, it runs the same rating loop as <code>elo_ranking_sim.py</code> except you’re one of the people inside it.",
           clusterTitle: "The HA Love Cluster, in your browser 🛡️",
           clusterIntro: "The sibling of the Popularity Game — <code>dating_sre_simulation.py</code>, no Python required. 30 nodes run like a high-availability distributed system: matches are successful transactions, rejections are timeouts, a traffic-aware load balancer keeps super-nodes from hogging all the attention, and every Tier&nbsp;1 promotion is stamped into a live log. Press start and watch the cluster converge.",
           clusterRunBtn: "▶️ Start cluster",
@@ -1820,7 +1826,7 @@ python dating_sre_simulation.py    <span class="c" data-i18n="term4"># 🛡️ B
           tinderDeckEmpty: "Mazo mezclado — todos vuelven al mercado 🔁",
           tinderIdle: "Arrastra la tarjeta o pulsa Like / Pasar para empezar.",
           tinderSwipeHint: "← pasar · like →",
-          tinderFormulaHtml: "<strong style=\"color: var(--gold)\">Cómo funciona el hechizo:</strong> cada perfil tiene una puntuación Elo — la estimación de la app sobre cuán deseable es. Cuando le das like a alguien, la app calcula tu probabilidad de «victoria» <code>E = 1 / (1 + 10^((suElo − tuElo)/400))</code>: la probabilidad de que te corresponda. Match → ambas puntuaciones suben, pero conquistar a alguien por encima de tu liga paga mucho más (bonus por sorpresa <code>K = 32 · (1 + brecha/400)^1.4</code>). Rechazo → tu puntuación baja y la suya sube un poco, porque ser deseado (y elegir) también es una señal. Pasar retiene atención, lo que desinfla lentamente al perfil rechazado. Es el mismo bucle de puntuaciones que <code>elo_ranking_sim.py</code> — solo que aquí <em>tú</em> eres uno de los nodos.",
+          tinderFormulaHtml: "<strong style=\"color: var(--gold)\">Cómo funciona el hechizo:</strong> Cada perfil tiene una puntuación de popularidad en vivo inspirada en los rankings de ajedrez que cambia con cada deslizamiento. Cuando le das me gusta a alguien, la app estima la probabilidad de que te correspondan según la diferencia entre sus puntuaciones, y hacer match sube ambas, con una recompensa extra si conectas con alguien muy por encima de tu nivel. Ser rechazado baja tu puntuación y sube un poco la de la otra persona porque ser buscado cuenta como demanda, mientras que pasar enfría lentamente la calificación del otro perfil. Por detrás, ejecuta el mismo bucle de puntuación que <code>elo_ranking_sim.py</code>, solo que tú eres una de las personas dentro de él.",
           clusterTitle: "El Clúster de Amor de Alta Disponibilidad, en tu navegador 🛡️",
           clusterIntro: "El hermano del Juego de la Popularidad — <code>dating_sre_simulation.py</code>, sin necesidad de Python. 30 nodos corren como un sistema distribuido de alta disponibilidad: los matches son transacciones exitosas, los rechazos son timeouts, un balanceador consciente del tráfico evita que los supernodos acaparen toda la atención, y cada promoción a Nivel&nbsp;1 queda sellada en un registro en vivo. Dale a empezar y mira cómo converge el clúster.",
           clusterRunBtn: "▶️ Iniciar clúster",
