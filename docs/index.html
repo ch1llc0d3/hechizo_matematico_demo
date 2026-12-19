@@ -1529,17 +1529,15 @@
       <br>
 
       <div class="formula" data-i18n-html="clusterFormulaHtml">
-        <strong style="color: var(--gold)">How the spell works:</strong>
-        30 nodes start at Elo 1500. Every tick the load balancer decides who meets whom:
-        higher-Elo nodes attract more traffic, but super-nodes are penalized
-        (<code>weight = elo/max · 1/(1 + 0.3·traffic)</code>) so everyone gets exposure.
-        Each encounter is a transaction — a <em>match</em> is a successful transaction
-        that pays 1/1 to both nodes, a rejection scores
-        1/0 — and the Elo delta <code>K·(S−E)</code> is multiplied by a <strong>network
-        effect</strong> <code>min(e^(gap/400), 3)</code>: the bigger the Elo gap, the bigger
-        the ranking quake. Cross 1800 and a node is promoted to Tier 1 — the
-        <em>Desirability Peak</em> — and stamped in the promotion log. The
-        <em>entropy</em> meter measures how evenly interactions spread across the cluster.
+        <strong style="color: var(--gold)">How it works:</strong>
+        30 players start with a 1,500 reputation score. Each round, a matchmaker pairs
+        people up popular profiles to get more attention, but busy ones are dialed back a
+        bit so everyone still gets a shot. Every pairing is treated like a mini-date or
+        deal: a mutual match boosts both scores, while a one sided pass rewards the taker
+        and dings the other. Big mismatches cause bigger score swings, especially when an
+        underdog pulls off a surprise. Hit 1,800 and you unlock Tier 1 (the Desirability
+        Peak) on the leaderboard. The entropy meter simply shows whether attention is
+        spread fairly or hogged by a few.
       </div>
     </section>
 
@@ -1702,7 +1700,7 @@ python dating_sre_simulation.py    <span class="c" data-i18n="term4"># 🛡️ B
           clusterRunning: "Cluster is live — watch the load balancer spread the love 🛡️",
           clusterPaused: "Paused — nodes cooling down…",
           clusterResetDone: "Cluster rebooted — 30 nodes, all equally desirable.",
-          clusterFormulaHtml: "<strong style=\"color: var(--gold)\">How the spell works:</strong> 30 nodes start at Elo 1500. Every tick the load balancer decides who meets whom: higher-Elo nodes attract more traffic, but super-nodes are penalized (<code>weight = elo/max · 1/(1 + 0.3·traffic)</code>) so everyone gets exposure. Each encounter is a transaction — a <em>match</em> is a successful transaction that pays 1/1 to both nodes, a rejection scores 1/0 — and the Elo delta <code>K·(S−E)</code> is multiplied by a <strong>network effect</strong> <code>min(e^(gap/400), 3)</code>: the bigger the Elo gap, the bigger the ranking quake. Cross 1800 and a node is promoted to Tier 1 — the <em>Desirability Peak</em> — and stamped in the promotion log. The <em>entropy</em> meter measures how evenly interactions spread across the cluster.",
+          clusterFormulaHtml: "<strong style=\"color: var(--gold)\">How it works:</strong> 30 players start with a 1,500 reputation score. Each round, a matchmaker pairs people up popular profiles to get more attention, but busy ones are dialed back a bit so everyone still gets a shot. Every pairing is treated like a mini-date or deal: a mutual match boosts both scores, while a one sided pass rewards the taker and dings the other. Big mismatches cause bigger score swings, especially when an underdog pulls off a surprise. Hit 1,800 and you unlock Tier 1 (the Desirability Peak) on the leaderboard. The entropy meter simply shows whether attention is spread fairly or hogged by a few.",
           card4LinkAria: "Open the interactive HA Love Cluster",
           card3LinkAria: "Open the interactive Popularity Game",
           svgIdleAria: "Compass idle: at least one profile vector is empty.",
@@ -1845,7 +1843,7 @@ python dating_sre_simulation.py    <span class="c" data-i18n="term4"># 🛡️ B
           clusterRunning: "El clúster está en vivo — mira cómo el balanceador reparte el cariño 🛡️",
           clusterPaused: "En pausa — los nodos se están enfriando…",
           clusterResetDone: "Clúster reiniciado — 30 nodos, todos igual de deseables.",
-          clusterFormulaHtml: "<strong style=\"color: var(--gold)\">Cómo funciona el hechizo:</strong> 30 nodos empiezan con Elo 1500. En cada tick el balanceador decide quién conoce a quién: los nodos con más Elo atraen más tráfico, pero los supernodos son penalizados (<code>peso = elo/max · 1/(1 + 0.3·tráfico)</code>) para que todos tengan su momento. Cada encuentro es una transacción — un <em>match</em> es una transacción exitosa que paga 1/1 a ambos nodos, un rechazo puntúa 1/0 — y el delta Elo <code>K·(S−E)</code> se multiplica por un <strong>efecto de red</strong> <code>min(e^(brecha/400), 3)</code>: a mayor brecha de Elo, mayor temblor en el ranking. Cruzar 1800 promueve al nodo a Nivel 1 — el <em>Pico de Deseabilidad</em> — y lo sella en el registro de promociones. El medidor de <em>entropía</em> mide qué tan repartidas están las interacciones en el clúster.",
+          clusterFormulaHtml: "<strong style=\"color: var(--gold)\">Cómo funciona:</strong> 30 jugadores empiezan con 1.500 puntos de reputación. En cada ronda, un emparejador junta perfiles: los más populares atraen más atención, pero se moderan un poco si están ocupados para que todos tengan oportunidad. Cada cruce es como una mini cita o trato: un match mutuo sube ambos puntajes, mientras que un rechazo suma a quien toma la iniciativa y baja al otro. Las diferencias grandes generan cambios más fuertes, sobre todo si sorprende quien tenía menos puntaje. Al llegar a 1.800 se desbloquea el Nivel 1 (Pico de Deseabilidad). El medidor de entropía muestra si la atención se reparte bien o se concentra en unos pocos.",
           card4LinkAria: "Abrir el Clúster de Amor de Alta Disponibilidad interactivo",
           card3LinkAria: "Abrir el Juego de la Popularidad interactivo",
           svgIdleAria: "Brújula en reposo: al menos un vector de perfil está vacío.",
