@@ -204,14 +204,35 @@
     }
 
     .hero h1 {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35em;
       margin: 0 0 12px;
-      font-size: clamp(1.9rem, 5vw, 3.1rem);
+      font-size: clamp(0.95rem, 5.4vw, 3.1rem);
       line-height: 1.15;
       letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .hero h1 .hero-title-text {
+      white-space: nowrap;
       background: linear-gradient(90deg, var(--cyan), var(--magenta) 55%, var(--gold));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero h1 .hero-title-emojis {
+      flex-shrink: 0;
+      white-space: nowrap;
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      color: var(--ink);
+      -webkit-text-fill-color: initial;
     }
 
     .hero p.tagline {
@@ -1105,7 +1126,7 @@
     /* ---------- Responsive ---------- */
     @media (max-width: 780px) {
       .compass-shell, .eye-shell, .elo-shell, .tinder-shell { grid-template-columns: 1fr; }
-      .hero { padding: 56px 0 44px; }
+      .hero { padding: 72px 0 44px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1128,7 +1149,7 @@
     <div class="hero-3d" id="hero-3d" aria-hidden="true"></div>
     <div class="stars" aria-hidden="true"></div>
     <div class="wrap">
-      <h1 data-i18n="h1">Digital Wizard&rsquo;s Toolkit 🐙💻🔮</h1>
+      <h1 class="hero-title"><span class="hero-title-text" data-i18n="h1">Digital Wizard&rsquo;s Toolkit</span> <span class="hero-title-emojis" aria-hidden="true">🐙💻🔮</span></h1>
       <p class="tagline" data-i18n="tagline">A tiny wizard lab for data, vibes, and networks — friendly spells you can run from the terminal, and some you can cast right here in your browser.</p>
       <a class="cta" href="https://github.com/ch1llc0d3/hechizo_matematico_demo" target="_blank" rel="noopener" data-i18n="cta">
         ✨ View the spellbook on GitHub
@@ -1579,7 +1600,7 @@ python dating_sre_simulation.py    <span class="c" data-i18n="term4"># 🛡️ B
       var I18N = {
         en: {
           title: "Digital Wizard’s Toolkit — hechizo_matematico",
-          h1: "Digital Wizard’s Toolkit 🐙💻🔮",
+          h1: "Digital Wizard’s Toolkit",
           tagline: "A tiny wizard lab for data, vibes, and networks — friendly spells you can run from the terminal, and one you can cast right here in your browser.",
           cta: "✨ View the spellbook on GitHub",
           spellsTitle: "The Spells 🔮",
@@ -1722,7 +1743,7 @@ python dating_sre_simulation.py    <span class="c" data-i18n="term4"># 🛡️ B
         },
         es: {
           title: "Kit del Mago Digital — hechizo_matematico",
-          h1: "Kit del Mago Digital 🐙💻🔮",
+          h1: "Kit del Mago Digital",
           tagline: "Un pequeño laboratorio de magia para datos, vibras y redes — hechizos amables que puedes lanzar desde la terminal, y algunos que puedes lanzar aquí mismo en tu navegador.",
           cta: "✨ Ver el grimorio en GitHub",
           spellsTitle: "Los Hechizos 🔮",
