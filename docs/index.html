@@ -204,14 +204,35 @@
     }
 
     .hero h1 {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35em;
       margin: 0 0 12px;
-      font-size: clamp(1.9rem, 5vw, 3.1rem);
+      font-size: clamp(0.95rem, 5.4vw, 3.1rem);
       line-height: 1.15;
       letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .hero h1 .hero-title-text {
+      white-space: nowrap;
       background: linear-gradient(90deg, var(--cyan), var(--magenta) 55%, var(--gold));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero h1 .hero-title-emojis {
+      flex-shrink: 0;
+      white-space: nowrap;
+      background: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      color: var(--ink);
+      -webkit-text-fill-color: initial;
     }
 
     .hero p.tagline {
@@ -1122,9 +1143,8 @@
 
     /* ---------- Responsive ---------- */
     @media (max-width: 780px) {
-      .compass-shell, .eye-shell, .tinder-shell { grid-template-columns: 1fr; }
-      .elo-shell { grid-template-columns: minmax(0, 1fr); }
-      .hero { padding: 56px 0 44px; }
+      .compass-shell, .eye-shell, .elo-shell, .tinder-shell { grid-template-columns: 1fr; }
+      .hero { padding: 72px 0 44px; }
     }
 
     @media (max-width: 640px) {
@@ -1180,7 +1200,7 @@
     <div class="hero-3d" id="hero-3d" aria-hidden="true"></div>
     <div class="stars" aria-hidden="true"></div>
     <div class="wrap">
-      <h1 data-i18n="h1">Digital Wizard&rsquo;s Toolkit 🐙💻🔮</h1>
+      <h1 class="hero-title"><span class="hero-title-text" data-i18n="h1">Digital Wizard&rsquo;s Toolkit</span> <span class="hero-title-emojis" aria-hidden="true">🐙💻🔮</span></h1>
       <p class="tagline" data-i18n="tagline">A tiny wizard lab for data, vibes, and networks — friendly spells you can run from the terminal, and some you can cast right here in your browser.</p>
       <a class="cta" href="https://github.com/ch1llc0d3/hechizo_matematico_demo" target="_blank" rel="noopener" data-i18n="cta">
         ✨ View the spellbook on GitHub
@@ -1507,7 +1527,13 @@
       <br>
 
       <div class="formula" data-i18n-html="tinderFormulaHtml">
-        <strong style="color: var(--gold)">How the spell works:</strong> every profile has an Elo score — the app's estimate of how desirable they are. When you like someone, the app computes your win probability <code>E = 1 / (1 + 10^((theirElo − yourElo)/400))</code>: that's the chance they swipe back. Match → both scores rise, but beating someone above your league pays far more (upset bonus <code>K = 32 · (1 + gap/400)^1.4</code>). Rejected → your score drops, and theirs climbs a little, because being wanted (and choosing) is itself a signal. Passing withholds attention, which slowly deflates the passed-on profile. This is the same rating loop as <code>elo_ranking_sim.py</code> — except here <em>you</em> are one of the nodes.
+        <strong style="color: var(--gold)">How the spell works:</strong>
+        Every profile has a live popularity rating inspired by chess rankings that shifts with every swipe.
+        When you like someone, the app estimates the odds they’ll swipe back based on how far apart your ratings are,
+        and matching boosts both scores, with an extra underdog reward if you match with someone way above your league.
+        Getting rejected lowers your score and nudges theirs up a bit because being pursued counts as demand,
+        while passing slowly cools down the other person’s rating. Under the hood, it runs the same rating loop
+        as <code>elo_ranking_sim.py</code> except you’re one of the people inside it.
       </div>
     </section>
 
@@ -1581,17 +1607,15 @@
       <br>
 
       <div class="formula" data-i18n-html="clusterFormulaHtml">
-        <strong style="color: var(--gold)">How the spell works:</strong>
-        30 nodes start at Elo 1500. Every tick the load balancer decides who meets whom:
-        higher-Elo nodes attract more traffic, but super-nodes are penalized
-        (<code>weight = elo/max · 1/(1 + 0.3·traffic)</code>) so everyone gets exposure.
-        Each encounter is a transaction — a <em>match</em> is a successful transaction
-        that pays 1/1 to both nodes, a rejection scores
-        1/0 — and the Elo delta <code>K·(S−E)</code> is multiplied by a <strong>network
-        effect</strong> <code>min(e^(gap/400), 3)</code>: the bigger the Elo gap, the bigger
-        the ranking quake. Cross 1800 and a node is promoted to Tier 1 — the
-        <em>Desirability Peak</em> — and stamped in the promotion log. The
-        <em>entropy</em> meter measures how evenly interactions spread across the cluster.
+        <strong style="color: var(--gold)">How it works:</strong>
+        30 players start with a 1,500 reputation score. Each round, a matchmaker pairs
+        people up popular profiles to get more attention, but busy ones are dialed back a
+        bit so everyone still gets a shot. Every pairing is treated like a mini-date or
+        deal: a mutual match boosts both scores, while a one sided pass rewards the taker
+        and dings the other. Big mismatches cause bigger score swings, especially when an
+        underdog pulls off a surprise. Hit 1,800 and you unlock Tier 1 (the Desirability
+        Peak) on the leaderboard. The entropy meter simply shows whether attention is
+        spread fairly or hogged by a few.
       </div>
     </section>
 
@@ -1631,7 +1655,7 @@ python dating_sre_simulation.py    <span class="c" data-i18n="term4"># 🛡️ B
       var I18N = {
         en: {
           title: "Digital Wizard’s Toolkit — hechizo_matematico",
-          h1: "Digital Wizard’s Toolkit 🐙💻🔮",
+          h1: "Digital Wizard’s Toolkit",
           tagline: "A tiny wizard lab for data, vibes, and networks — friendly spells you can run from the terminal, and one you can cast right here in your browser.",
           cta: "✨ View the spellbook on GitHub",
           spellsTitle: "The Spells 🔮",
@@ -1729,7 +1753,7 @@ python dating_sre_simulation.py    <span class="c" data-i18n="term4"># 🛡️ B
           tinderDeckEmpty: "Deck reshuffled — everyone's back on the market 🔁",
           tinderIdle: "Drag the card or press Like / Pass to start swiping.",
           tinderSwipeHint: "← pass · like →",
-          tinderFormulaHtml: "<strong style=\"color: var(--gold)\">How the spell works:</strong> every profile has an Elo score — the app's estimate of how desirable they are. When you like someone, the app computes your win probability <code>E = 1 / (1 + 10^((theirElo − yourElo)/400))</code>: that's the chance they swipe back. Match → both scores rise, but beating someone above your league pays far more (upset bonus <code>K = 32 · (1 + gap/400)^1.4</code>). Rejected → your score drops, and theirs climbs a little, because being wanted (and choosing) is itself a signal. Passing withholds attention, which slowly deflates the passed-on profile. This is the same rating loop as <code>elo_ranking_sim.py</code> — except here <em>you</em> are one of the nodes.",
+          tinderFormulaHtml: "<strong style=\"color: var(--gold)\">How the spell works:</strong> Every profile has a live popularity rating inspired by chess rankings that shifts with every swipe. When you like someone, the app estimates the odds they’ll swipe back based on how far apart your ratings are, and matching boosts both scores, with an extra underdog reward if you match with someone way above your league. Getting rejected lowers your score and nudges theirs up a bit because being pursued counts as demand, while passing slowly cools down the other person’s rating. Under the hood, it runs the same rating loop as <code>elo_ranking_sim.py</code> except you’re one of the people inside it.",
           clusterTitle: "The HA Love Cluster, in your browser 🛡️",
           clusterIntro: "The sibling of the Popularity Game — <code>dating_sre_simulation.py</code>, no Python required. 30 nodes run like a high-availability distributed system: matches are successful transactions, rejections are timeouts, a traffic-aware load balancer keeps super-nodes from hogging all the attention, and every Tier&nbsp;1 promotion is stamped into a live log. Press start and watch the cluster converge.",
           clusterRunBtn: "▶️ Start cluster",
@@ -1754,7 +1778,7 @@ python dating_sre_simulation.py    <span class="c" data-i18n="term4"># 🛡️ B
           clusterRunning: "Cluster is live — watch the load balancer spread the love 🛡️",
           clusterPaused: "Paused — nodes cooling down…",
           clusterResetDone: "Cluster rebooted — 30 nodes, all equally desirable.",
-          clusterFormulaHtml: "<strong style=\"color: var(--gold)\">How the spell works:</strong> 30 nodes start at Elo 1500. Every tick the load balancer decides who meets whom: higher-Elo nodes attract more traffic, but super-nodes are penalized (<code>weight = elo/max · 1/(1 + 0.3·traffic)</code>) so everyone gets exposure. Each encounter is a transaction — a <em>match</em> is a successful transaction that pays 1/1 to both nodes, a rejection scores 1/0 — and the Elo delta <code>K·(S−E)</code> is multiplied by a <strong>network effect</strong> <code>min(e^(gap/400), 3)</code>: the bigger the Elo gap, the bigger the ranking quake. Cross 1800 and a node is promoted to Tier 1 — the <em>Desirability Peak</em> — and stamped in the promotion log. The <em>entropy</em> meter measures how evenly interactions spread across the cluster.",
+          clusterFormulaHtml: "<strong style=\"color: var(--gold)\">How it works:</strong> 30 players start with a 1,500 reputation score. Each round, a matchmaker pairs people up popular profiles to get more attention, but busy ones are dialed back a bit so everyone still gets a shot. Every pairing is treated like a mini-date or deal: a mutual match boosts both scores, while a one sided pass rewards the taker and dings the other. Big mismatches cause bigger score swings, especially when an underdog pulls off a surprise. Hit 1,800 and you unlock Tier 1 (the Desirability Peak) on the leaderboard. The entropy meter simply shows whether attention is spread fairly or hogged by a few.",
           card4LinkAria: "Open the interactive HA Love Cluster",
           card3LinkAria: "Open the interactive Popularity Game",
           svgIdleAria: "Compass idle: at least one profile vector is empty.",
@@ -1774,7 +1798,7 @@ python dating_sre_simulation.py    <span class="c" data-i18n="term4"># 🛡️ B
         },
         es: {
           title: "Kit del Mago Digital — hechizo_matematico",
-          h1: "Kit del Mago Digital 🐙💻🔮",
+          h1: "Kit del Mago Digital",
           tagline: "Un pequeño laboratorio de magia para datos, vibras y redes — hechizos amables que puedes lanzar desde la terminal, y algunos que puedes lanzar aquí mismo en tu navegador.",
           cta: "✨ Ver el grimorio en GitHub",
           spellsTitle: "Los Hechizos 🔮",
@@ -1872,7 +1896,7 @@ python dating_sre_simulation.py    <span class="c" data-i18n="term4"># 🛡️ B
           tinderDeckEmpty: "Mazo mezclado — todos vuelven al mercado 🔁",
           tinderIdle: "Arrastra la tarjeta o pulsa Like / Pasar para empezar.",
           tinderSwipeHint: "← pasar · like →",
-          tinderFormulaHtml: "<strong style=\"color: var(--gold)\">Cómo funciona el hechizo:</strong> cada perfil tiene una puntuación Elo — la estimación de la app sobre cuán deseable es. Cuando le das like a alguien, la app calcula tu probabilidad de «victoria» <code>E = 1 / (1 + 10^((suElo − tuElo)/400))</code>: la probabilidad de que te corresponda. Match → ambas puntuaciones suben, pero conquistar a alguien por encima de tu liga paga mucho más (bonus por sorpresa <code>K = 32 · (1 + brecha/400)^1.4</code>). Rechazo → tu puntuación baja y la suya sube un poco, porque ser deseado (y elegir) también es una señal. Pasar retiene atención, lo que desinfla lentamente al perfil rechazado. Es el mismo bucle de puntuaciones que <code>elo_ranking_sim.py</code> — solo que aquí <em>tú</em> eres uno de los nodos.",
+          tinderFormulaHtml: "<strong style=\"color: var(--gold)\">Cómo funciona el hechizo:</strong> Cada perfil tiene una puntuación de popularidad en vivo inspirada en los rankings de ajedrez que cambia con cada deslizamiento. Cuando le das me gusta a alguien, la app estima la probabilidad de que te correspondan según la diferencia entre sus puntuaciones, y hacer match sube ambas, con una recompensa extra si conectas con alguien muy por encima de tu nivel. Ser rechazado baja tu puntuación y sube un poco la de la otra persona porque ser buscado cuenta como demanda, mientras que pasar enfría lentamente la calificación del otro perfil. Por detrás, ejecuta el mismo bucle de puntuación que <code>elo_ranking_sim.py</code>, solo que tú eres una de las personas dentro de él.",
           clusterTitle: "El Clúster de Amor de Alta Disponibilidad, en tu navegador 🛡️",
           clusterIntro: "El hermano del Juego de la Popularidad — <code>dating_sre_simulation.py</code>, sin necesidad de Python. 30 nodos corren como un sistema distribuido de alta disponibilidad: los matches son transacciones exitosas, los rechazos son timeouts, un balanceador consciente del tráfico evita que los supernodos acaparen toda la atención, y cada promoción a Nivel&nbsp;1 queda sellada en un registro en vivo. Dale a empezar y mira cómo converge el clúster.",
           clusterRunBtn: "▶️ Iniciar clúster",
@@ -1897,7 +1921,7 @@ python dating_sre_simulation.py    <span class="c" data-i18n="term4"># 🛡️ B
           clusterRunning: "El clúster está en vivo — mira cómo el balanceador reparte el cariño 🛡️",
           clusterPaused: "En pausa — los nodos se están enfriando…",
           clusterResetDone: "Clúster reiniciado — 30 nodos, todos igual de deseables.",
-          clusterFormulaHtml: "<strong style=\"color: var(--gold)\">Cómo funciona el hechizo:</strong> 30 nodos empiezan con Elo 1500. En cada tick el balanceador decide quién conoce a quién: los nodos con más Elo atraen más tráfico, pero los supernodos son penalizados (<code>peso = elo/max · 1/(1 + 0.3·tráfico)</code>) para que todos tengan su momento. Cada encuentro es una transacción — un <em>match</em> es una transacción exitosa que paga 1/1 a ambos nodos, un rechazo puntúa 1/0 — y el delta Elo <code>K·(S−E)</code> se multiplica por un <strong>efecto de red</strong> <code>min(e^(brecha/400), 3)</code>: a mayor brecha de Elo, mayor temblor en el ranking. Cruzar 1800 promueve al nodo a Nivel 1 — el <em>Pico de Deseabilidad</em> — y lo sella en el registro de promociones. El medidor de <em>entropía</em> mide qué tan repartidas están las interacciones en el clúster.",
+          clusterFormulaHtml: "<strong style=\"color: var(--gold)\">Cómo funciona:</strong> 30 jugadores empiezan con 1.500 puntos de reputación. En cada ronda, un emparejador junta perfiles: los más populares atraen más atención, pero se moderan un poco si están ocupados para que todos tengan oportunidad. Cada cruce es como una mini cita o trato: un match mutuo sube ambos puntajes, mientras que un rechazo suma a quien toma la iniciativa y baja al otro. Las diferencias grandes generan cambios más fuertes, sobre todo si sorprende quien tenía menos puntaje. Al llegar a 1.800 se desbloquea el Nivel 1 (Pico de Deseabilidad). El medidor de entropía muestra si la atención se reparte bien o se concentra en unos pocos.",
           card4LinkAria: "Abrir el Clúster de Amor de Alta Disponibilidad interactivo",
           card3LinkAria: "Abrir el Juego de la Popularidad interactivo",
           svgIdleAria: "Brújula en reposo: al menos un vector de perfil está vacío.",
